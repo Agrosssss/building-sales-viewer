@@ -29,6 +29,7 @@ Es un único archivo `index.html`, sin instalación ni servidor.
 | `nombre`, `subtitulo`, `nota` | Textos del encabezado y del panel lateral |
 | `moneda` | Código de moneda para los precios (`EUR`, `CLP`, `USD`…) |
 | `contacto.email` | Correo al que llegan las solicitudes |
+| `volver` | Botón opcional para salir del visor: `{ "texto": "← Volver a la web", "url": "https://…" }` |
 | `edificio` | `ancho`, `fondo` y `alturaPlanta` en metros, para la maqueta dibujada |
 | `renders` | `null` para usar la maqueta, o `{ "cantidad": 72, "ruta": "renders/o{n}.jpg", "plantas": "renders/floors.json" }` |
 | `plantas` | Lista de abajo hacia arriba: `id`, `nombre`, `descripcion` y `plano` opcional (imagen) |

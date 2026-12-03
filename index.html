@@ -24,6 +24,7 @@ canvas#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 .top{position:absolute;left:0;right:0;top:0;padding:18px 22px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;pointer-events:none;background:linear-gradient(#0f121ce8,#0f121c00)}
 .top h1{margin:0;font-weight:300;font-size:clamp(22px,3vw,32px);line-height:1.05}
 .top p{margin:4px 0 0;font-size:14px;color:var(--mute)}
+.menu.back{background:var(--card);border:1px solid var(--line);text-decoration:none;display:inline-flex;align-items:center}
 .menu{pointer-events:auto;border:0;background:linear-gradient(90deg,var(--acc),var(--acc2));color:#fff;border-radius:99px;padding:10px 18px;min-height:44px;font-weight:500}
 .tip{position:absolute;z-index:7;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:14px;line-height:1.3;box-shadow:0 4px 18px #0006;display:none;white-space:nowrap}.tip b{display:block;font-weight:600}.tip small{color:var(--mute)}
 .hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:#000a;font-size:14px;padding:8px 16px;border-radius:99px;pointer-events:none;transition:opacity .6s;white-space:nowrap}
@@ -86,7 +87,7 @@ textarea{width:100%;min-height:110px;font:15px/1.4 Inter,sans-serif;padding:10px
 <div class="app">
   <div class="stage" id="stage">
     <canvas id="cv"></canvas><svg id="fsvg" aria-hidden="true"></svg>
-    <div class="top"><div><h1 id="title"></h1><p id="subtitle"></p></div><button class="menu" id="menuBtn" aria-expanded="false" aria-controls="side">Plantas y disponibilidad</button></div>
+    <div class="top"><div><h1 id="title"></h1><p id="subtitle"></p></div><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><a class="menu back" id="backLink" hidden></a><button class="menu" id="menuBtn" aria-expanded="false" aria-controls="side">Plantas y disponibilidad</button></div></div>
     <div class="hint" id="hint">Arrastra para girar · toca una planta para verla</div><div class="tip" id="tip"></div>
     <div class="dial"><button id="l" aria-label="Girar a la izquierda">‹</button><button id="r" aria-label="Girar a la derecha">›</button></div>
     <div class="load" id="load" style="width:0"></div>
@@ -125,6 +126,7 @@ const DEMO={
   nota:"Proyecto de ejemplo: el edificio se dibuja en código. Con tus renders (por ejemplo 72 vistas en giro), el visor los usa en su lugar.",
   moneda:"EUR",
   contacto:{email:"ventas@ejemplo.com"},
+  volver:{texto:"← Ver en GitHub",url:"https://github.com/Agrosssss/building-sales-viewer"},
   edificio:{ancho:24,fondo:14,alturaPlanta:3.1},
   renders:null,
   plantas:[
@@ -151,6 +153,7 @@ const col={disponible:'var(--ok)',reservado:'var(--hold)',vendido:'var(--no)'};
 const money=n=>Number(n).toLocaleString('es-ES',{style:'currency',currency:P.moneda||'EUR',maximumFractionDigits:0});
 const unitsOf=id=>P.unidades.filter(u=>String(u.planta)===String(id));
 document.title=P.nombre+' · Visor';$('title').textContent=P.nombre;$('subtitle').textContent=P.subtitulo||'';$('note').textContent=P.nota||'';
+if(P.volver&&P.volver.url){const b=$('backLink');b.href=P.volver.url;b.textContent=P.volver.texto||'← Volver';b.hidden=false}
 
 const stage=$('stage'),cv=$('cv'),cx=cv.getContext('2d'),FS=$('fsvg'),tip=$('tip');
 const nF=P.plantas.length;

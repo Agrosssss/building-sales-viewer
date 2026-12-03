@@ -6,6 +6,10 @@
   "contacto": {
     "email": "ventas@ejemplo.com"
   },
+  "volver": {
+    "texto": "← Volver a la web",
+    "url": "https://www.ejemplo.com"
+  },
   "edificio": {
     "ancho": 24,
     "fondo": 14,
