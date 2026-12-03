@@ -1,0 +1,107 @@
+{
+  "nombre": "Edificio Demo",
+  "subtitulo": "Planta baja + 4 plantas · 3 viviendas por planta",
+  "nota": "Proyecto de ejemplo: el edificio se dibuja en código. Con tus renders (por ejemplo 72 vistas en giro), el visor los usa en su lugar.",
+  "moneda": "EUR",
+  "contacto": {
+    "email": "ventas@ejemplo.com"
+  },
+  "edificio": {
+    "ancho": 24,
+    "fondo": 14,
+    "alturaPlanta": 3.1
+  },
+  "renders": null,
+  "plantas": [
+    {
+      "id": "PB",
+      "nombre": "Planta baja",
+      "descripcion": "Local comercial · accesos"
+    },
+    {
+      "id": "1",
+      "nombre": "Planta 1",
+      "descripcion": "3 viviendas",
+      "plano": "planos/planta-1.png"
+    },
+    {
+      "id": "2",
+      "nombre": "Planta 2",
+      "descripcion": "3 viviendas"
+    },
+    {
+      "id": "3",
+      "nombre": "Planta 3",
+      "descripcion": "3 viviendas"
+    },
+    {
+      "id": "4",
+      "nombre": "Planta 4",
+      "descripcion": "3 viviendas"
+    }
+  ],
+  "unidades": [
+    {
+      "id": "Local",
+      "planta": "PB",
+      "tipo": "Local comercial",
+      "estado": "disponible",
+      "precio": 310000,
+      "m2": 145
+    },
+    {
+      "id": "1A",
+      "planta": "1",
+      "tipo": "Vivienda",
+      "estado": "reservado",
+      "precio": 184000,
+      "m2": 58,
+      "dormitorios": 1,
+      "banos": 1,
+      "terraza": 8,
+      "orientacion": "Sur",
+      "imagenes": [
+        "imagenes/1A-estar.jpg",
+        "imagenes/1A-dormitorio.jpg"
+      ]
+    },
+    {
+      "id": "1B",
+      "planta": "1",
+      "tipo": "Vivienda",
+      "estado": "disponible",
+      "precio": 165000,
+      "m2": 52,
+      "dormitorios": 1,
+      "banos": 1,
+      "terraza": 6,
+      "orientacion": "Sur",
+      "imagenes": []
+    },
+    {
+      "id": "1C",
+      "planta": "1",
+      "tipo": "Vivienda",
+      "estado": "disponible",
+      "precio": 193000,
+      "m2": 61,
+      "dormitorios": 2,
+      "banos": 1,
+      "terraza": 9,
+      "orientacion": "Oeste",
+      "imagenes": []
+    }
+  ],
+  "parking": {
+    "plazas": 24,
+    "ocupadas": [
+      2,
+      5,
+      6,
+      11,
+      14,
+      19,
+      20
+    ]
+  }
+}
